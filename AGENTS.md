@@ -1,5 +1,9 @@
 # Lab in Pocket — repères du projet
 
+## On te demande une autre discipline ?
+
+Chimie, informatique, fluides, biologie… Lire `docs/ADAPTER.md` d'abord. Ne pas effacer l'optique ici : `python3 android/tools/new-field.py <dossier neuf> --name … --id … --field …` en fait une copie propre, et le travail se fait dans cette copie.
+
 ## État courant
 
 - Version **0.17.1** (28 décembre 2026) : première version publique. Optique et photonique, 18 outils, français et anglais. `versionCode` 21 ; moteurs de calcul en 0.14.0.

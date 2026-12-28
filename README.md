@@ -35,19 +35,30 @@ Les calculs sont testés automatiquement, mais aucun outil n'a été validé pou
 
 ## Pour une autre discipline
 
-Chimie, mécanique des fluides, biologie : l'application est faite pour être reprise. Une commande en fait une copie sans l'optique, avec un premier outil de chimie (la dilution) à imiter :
+Chimie, informatique, mécanique des fluides, biologie : l'application est faite pour être reprise, avec ou sans savoir programmer. Le plus simple est de le demander à un agent de code (Claude Code, Codex ou autre) :
+
+> Clone https://github.com/luyi-louis/lab-in-pocket et lis `docs/ADAPTER.md`. Fais-en une application de **chimie**, sans l'optique. Commence par me demander quels calculs je fais souvent, avec un exemple dont je connais le résultat.
+
+Le même message vaut pour l'informatique ou toute autre discipline : seul le mot change. Exemples de premières demandes :
+
+| Discipline | À demander à l'agent |
+|---|---|
+| Chimie | le pH d'un acide faible, la loi d'Arrhenius, la loi de Beer-Lambert |
+| Informatique | la durée d'un transfert, la capacité d'un canal, la force d'un mot de passe |
+| Mécanique des fluides | le nombre de Reynolds, les pertes de charge d'une conduite |
+| Biologie | une dilution en série, l'accélération d'une centrifugeuse |
+
+### Pour l'agent
 
 ```sh
-git clone https://github.com/luyi-louis/lab-in-pocket
-cd lab-in-pocket
-python3 android/tools/new-field.py ../chem-in-pocket --name "Chem in Pocket" --id org.example.cheminpocket
+git clone https://github.com/luyi-louis/lab-in-pocket && cd lab-in-pocket
+python3 android/tools/new-field.py ../code-in-pocket --name "Code in Pocket" --id org.example.codeinpocket --field Computing
 ```
 
-Ensuite, demander à son agent (Claude Code, Codex ou autre), dans le nouveau dossier :
-
-> Lis docs/ADAPTER.md. Fais-moi un outil pour le pH d'un acide faible et un pour la loi d'Arrhenius, sur le modèle de la dilution, avec leurs tests.
-
-Tout le reste est déjà là : catalogue, recherche, favoris, champs liés, menus d'unités, deux langues, thème sombre, carnet de demandes avec captures d'écran. Le guide : [docs/ADAPTER.md](docs/ADAPTER.md).
+- La copie n'a plus d'optique et compile telle quelle, avec un outil modèle à imiter, la dilution. L'original n'est pas touché.
+- [`docs/ADAPTER.md`](docs/ADAPTER.md) dit le reste : l'ordre à suivre, quoi demander à la personne, les fichiers d'un outil, les briques et ce qu'elles ne font pas, les pièges par discipline.
+- [`AGENTS.md`](AGENTS.md) donne les règles du projet : unités SI, domaine de validité, aucune donnée privée.
+- Déjà là, à ne pas refaire : catalogue, recherche, favoris, champs liés, menus d'unités, deux langues, thème sombre, carnet de demandes avec captures d'écran.
 
 ## Construire
 

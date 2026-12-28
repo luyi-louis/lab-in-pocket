@@ -3,6 +3,7 @@
 
 python3 -B android/tools/new-field.py ../chem-in-pocket --name "Chem in Pocket" --id org.example.cheminpocket
                                        (a folder that does not exist yet)
+Another field: add --field Computing (one English word; it names fields/Computing.kt and computing.xml).
 
 Then docs/ADAPTER.md, in the copy, says what to write next. Nothing here is modified.
 """
@@ -29,7 +30,10 @@ def main():
     options.add_argument("folder", type=Path)
     options.add_argument("--name", default="Chem in Pocket", help="name under the icon")
     options.add_argument("--id", default="org.example.cheminpocket", help="Android identifier, yours alone: it never changes afterwards")
+    options.add_argument("--field", default="Chemistry", help="the field in one English word, e.g. Computing, Fluids, Biology")
     options = options.parse_args()
+    if not re.fullmatch(r"[A-Z][A-Za-z0-9]*", options.field) or options.field in ("Field", "Optics"):
+        raise SystemExit("--field : un mot anglais, sans accent, avec une majuscule : Computing, Fluids, Biology")
     if not re.fullmatch(r"[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+", options.id):
         raise SystemExit("--id : de la forme org.example.monlabo")
     if re.search(r"[<>&'\"\\]", options.name):
@@ -39,8 +43,11 @@ def main():
     files = subprocess.run(["git", "ls-files", "-co", "--exclude-standard"], cwd=ROOT, check=True, capture_output=True, text=True).stdout.splitlines()
     kept = [name for name in files if not OPTICS.search(name) and (ROOT / name).is_file()]
     for source, name in [(ROOT, n) for n in kept] + [(EXAMPLE, str(f.relative_to(EXAMPLE))) for f in EXAMPLE.rglob("*") if f.is_file()]:
-        (options.folder / name).parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy(source / name, options.folder / name)
+        target = options.folder / (name.replace("Chemistry", options.field).replace("chemistry", options.field.lower()) if source is EXAMPLE else name)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(source / name, target)
+        if source is EXAMPLE:
+            target.write_text(target.read_text(encoding="utf-8").replace("Chemistry", options.field).replace("chemistry", options.field.lower()), encoding="utf-8")
 
     def edit(name, *pairs):
         text = (options.folder / name).read_text(encoding="utf-8")
@@ -50,13 +57,15 @@ def main():
             text = text.replace(old, new)
         (options.folder / name).write_text(text, encoding="utf-8")
 
-    edit("android/lip-android/src/main/java/fr/labtools/app/ui/ToolRegistry.kt", ("fields.Optics", "fields.Chemistry"),
-         ("ONE OF OPTICS", "ONE OF CHEMISTRY"), ("Field = Optics", "Field = Chemistry"))
+    edit("android/lip-android/src/main/java/fr/labtools/app/ui/ToolRegistry.kt", ("fields.Optics", f"fields.{options.field}"),
+         ("ONE OF OPTICS", f"ONE OF {options.field.upper()}"), ("Field = Optics", f"Field = {options.field}"))
     edit("android/app/build.gradle.kts", ('applicationId = "fr.labtools.app"', f'applicationId = "{options.id}"'))
     edit("android/app/src/main/res/values/strings.xml", (">lab-in-pocket<", f">{options.name}<"), (">lab-in-pocket ·", f">{options.name} ·"))
     edit("android/app/src/main/res/values-fr/strings.xml", (">lab-in-pocket ·", f">{options.name} ·"))
     edit("android/app/src/main/java/fr/labtools/app/tickets/TicketsScreen.kt", ('appLabel = "lab-in-pocket"', f'appLabel = "{options.name}"'))
+    edit("docs/ADAPTER.md", ("Chemistry.kt", f"{options.field}.kt"), ("chemistry.xml", f"{options.field.lower()}.xml"), ("Field = Chemistry", f"Field = {options.field}"), ("`Chemistry` est dans", f"`{options.field}` est dans"))
     edit("README.md", ("@NAME@", options.name))
+    edit("AGENTS.md", ("@NAME@", options.name))
     edit("NOTICE", ("@NAME@", options.name))
     print(f"{options.folder} : {sum(1 for f in options.folder.rglob('*') if f.is_file())} fichiers, sans l'optique. Construire : android/tools/build-android.sh")
 
