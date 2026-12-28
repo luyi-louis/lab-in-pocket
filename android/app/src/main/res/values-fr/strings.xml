@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Français : les textes de la coquille jusqu’à la 0.16.0, mot pour mot. -->
+<resources>
+    <string name="app_back_to_tools">Retour aux outils</string>
+    <string name="app_menu">Menu de l’application</string>
+    <string name="app_tickets_and_history">Tickets et historique</string>
+    <string name="app_settings">Paramètres</string>
+    <string name="app_appearance">Apparence</string>
+    <string name="app_system">Système</string>
+    <string name="app_light">Clair</string>
+    <string name="app_dark">Sombre</string>
+    <string name="app_language">Langue</string>
+    <string name="app_about">À propos</string>
+    <string name="app_version">lab-in-pocket · %1$s\nRelease du %2$s\npar ℓouis</string>
+    <string name="app_session_note">Les saisies des outils web et les courbes CSV restent en mémoire pendant les allers-retours au catalogue. Fermer l’application efface cette session.</string>
+    <string name="app_credits">Interface native Kotlin · AndroidX Compose / Material 3 (Apache 2.0). Police CMU Bright (OFL).</string>
+    <string name="app_licences_button">Licences</string>
+    <string name="app_licences_title">Licences des bibliothèques</string>
+    <string name="app_close">Fermer</string>
+    <string name="app_open_tool">Ouvrir %s</string>
+    <string name="app_add_favourite">Ajouter aux favoris : %s</string>
+    <string name="app_remove_favourite">Retirer des favoris : %s</string>
+    <string name="app_search">Chercher</string>
+    <string name="app_search_tool">Chercher un outil</string>
+    <string name="app_clear">Effacer</string>
+    <string name="app_favourites">Favoris</string>
+    <string name="app_other_tools">Autres outils</string>
+    <string name="app_no_tool">Aucun outil.</string>
+</resources>

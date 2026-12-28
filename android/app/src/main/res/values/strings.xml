@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- English, the default; French in values-fr with the same keys. -->
+<resources>
+    <string name="app_name" translatable="false">lab-in-pocket</string>
+    <string name="app_back_to_tools">Back to tools</string>
+    <string name="app_menu">App menu</string>
+    <string name="app_tickets_and_history">Tickets and history</string>
+    <string name="app_settings">Settings</string>
+    <string name="app_appearance">Appearance</string>
+    <string name="app_system">System</string>
+    <string name="app_light">Light</string>
+    <string name="app_dark">Dark</string>
+    <string name="app_language">Language</string>
+    <!-- Each language is named in itself, whatever the interface speaks. -->
+    <string name="app_language_french" translatable="false">Français</string>
+    <string name="app_language_english" translatable="false">English</string>
+    <string name="app_about">About</string>
+    <string name="app_version">lab-in-pocket · %1$s\nReleased %2$s\nby ℓouis</string>
+    <string name="app_session_note">Entries in the web tools and the CSV curves stay in memory while you go back and forth to the catalogue. Closing the app erases this session.</string>
+    <string name="app_credits">Native Kotlin interface · AndroidX Compose / Material 3 (Apache 2.0). CMU Bright font (OFL).</string>
+    <string name="app_licences_button">Licences</string>
+    <string name="app_licences_title">Library licences</string>
+    <string name="app_close">Close</string>
+    <string name="app_open_tool">Open %s</string>
+    <string name="app_add_favourite">Add to favourites: %s</string>
+    <string name="app_remove_favourite">Remove from favourites: %s</string>
+    <string name="app_search">Search</string>
+    <string name="app_search_tool">Search for a tool</string>
+    <string name="app_clear">Clear</string>
+    <string name="app_favourites">Favourites</string>
+    <string name="app_other_tools">Other tools</string>
+    <string name="app_no_tool">No tool.</string>
+</resources>

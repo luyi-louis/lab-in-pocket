@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- English, the default; the same keys in values-fr -->
+<resources>
+    <string name="lip_category_solutions">Solutions</string>
+    <string name="lip_tool_dilution_title">Dilution</string>
+    <string name="lip_tool_dilution_subtitle">Volume to take, concentration obtained</string>
+    <string name="lip_tool_dilution_keywords">stock solution concentration molar volume pipette flask solvent</string>
+    <string name="lip_dilution_c1">Stock concentration C₁</string>
+    <string name="lip_dilution_v1">Volume taken V₁</string>
+    <string name="lip_dilution_c2">Final concentration C₂</string>
+    <string name="lip_dilution_v2">Final volume V₂</string>
+    <string name="lip_dilution_solvent">Solvent to add</string>
+    <string name="lip_dilution_method">The amount of solute does not change. Same species, no reaction, volumes supposed additive.</string>
+</resources>

@@ -1,0 +1,10 @@
+{
+  "name": "@lab-in-pocket/calculations",
+  "version": "0.14.0",
+  "private": true,
+  "description": "Pure reciprocal photonics calculations shared by Node and Android WebViews",
+  "main": "index.js",
+  "scripts": { "test": "node test-api.cjs && node ../../android/tools/photonics/check-reciprocal.cjs && node ../../android/tools/photonics/check-diagnostics.cjs" },
+  "engines": { "node": ">=18" },
+  "files": ["index.js", "relations.js", "diagnostics.js", "README.md", "DIAGNOSTICS.md"]
+}

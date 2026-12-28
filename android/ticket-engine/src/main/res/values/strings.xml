@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- English, the default; French in values-fr with the same keys. Only the INTERFACE of the
+     tickets is translated: a ticket's tool, its events and its statuses are stored as data. -->
+<resources>
+    <!-- The language these resources speak, read back by the screen to choose a refusal's sentence. -->
+    <string name="tickets_language">en</string>
+    <string name="tickets_refused_detail" translatable="false">Refused: %s</string>
+    <string name="tickets_title">Tickets</string>
+    <string name="tickets_history">History</string>
+    <string name="tickets_history_count">History (%d)</string>
+    <string name="tickets_close">Close</string>
+    <string name="tickets_describe">Describe the problem or the idea</string>
+    <string name="tickets_type">Type</string>
+    <string name="tickets_kind_bug">Problem</string>
+    <string name="tickets_kind_suggestion">Suggestion</string>
+    <string name="tickets_priority">Priority</string>
+    <string name="tickets_priority_low">Low</string>
+    <string name="tickets_priority_medium">Medium</string>
+    <string name="tickets_priority_high">High</string>
+    <string name="tickets_kind_and_priority_low">%s · Low priority</string>
+    <string name="tickets_kind_and_priority_medium">%s · Medium priority</string>
+    <string name="tickets_kind_and_priority_high">%s · High priority</string>
+    <string name="tickets_tool">Tool</string>
+    <string name="tickets_tool_general">General</string>
+    <string name="tickets_tool_catalogue">Catalogue</string>
+    <string name="tickets_android_detected">Android %s · detected</string>
+    <string name="tickets_clipboard">Clipboard</string>
+    <string name="tickets_previous_capture">Previous screenshot</string>
+    <string name="tickets_gallery">Gallery</string>
+    <string name="tickets_remove">Remove</string>
+    <string name="tickets_save">Save</string>
+    <string name="tickets_saved">Ticket saved.</string>
+    <string name="tickets_import">Import</string>
+    <string name="tickets_export">Export</string>
+    <string name="tickets_export_zip">Tickets and images (ZIP)</string>
+    <string name="tickets_export_json">JSON without image files</string>
+    <string name="tickets_none">No tickets.</string>
+    <string name="tickets_collapse">Collapse</string>
+    <string name="tickets_open_events">Open · %d event(s)</string>
+    <string name="tickets_add_image">Add an image</string>
+    <string name="tickets_reply">Reply</string>
+    <string name="tickets_status">Status</string>
+    <string name="tickets_add">Add</string>
+    <string name="tickets_status_open">Open</string>
+    <string name="tickets_status_progress">In progress</string>
+    <string name="tickets_status_review">To review</string>
+    <string name="tickets_status_closed">Closed</string>
+    <string name="tickets_choice">%1$s: %2$s ▾</string>
+    <string name="tickets_attachment">Attachment</string>
+    <string name="tickets_enlarge_attachment">Enlarge the attachment</string>
+    <string name="tickets_image_unreadable">Unreadable image.</string>
+    <string name="tickets_image_unreadable_short">Unreadable image</string>
+    <string name="tickets_action_failed">Action failed.</string>
+    <string name="tickets_max_images">12 images at most.</string>
+    <string name="tickets_history_unreadable">Unreadable history.</string>
+    <string name="tickets_file_unreadable">Unreadable file.</string>
+    <string name="tickets_destination_unreadable">Unreadable destination.</string>
+    <string name="tickets_history_merged">History merged.</string>
+    <string name="tickets_exported">Tickets and images exported.</string>
+    <string name="tickets_json_exported">JSON exported.</string>
+    <string name="tickets_pending_image_missing">A pending image has disappeared. Attach it again before saving.</string>
+</resources>

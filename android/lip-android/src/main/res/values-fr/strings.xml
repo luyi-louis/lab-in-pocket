@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Français : les textes qu’écrivait le code jusqu’à la 0.16.0, mot pour mot. Mêmes clés que
+     values/strings.xml. -->
+<resources>
+    <string name="lip_language">fr</string>
+
+    <string name="lip_label_value">%1$s : %2$s</string>
+    <string name="lip_result_heading">RÉSULTAT</string>
+    <string name="lip_copy_result">Copier le résultat</string>
+    <string name="lip_formula_and_assumptions">Formule et hypothèses</string>
+    <string name="lip_calculation_impossible">Ces valeurs ne permettent pas ce calcul.</string>
+    <string name="lip_origin_default">Valeur proposée, modifiable</string>
+    <string name="lip_origin_calculated">Valeur calculée, modifiable</string>
+    <string name="lip_origin_input">Saisie</string>
+    <string name="lip_number_expected_hint">Nombre attendu : virgule, point ou exposant e.</string>
+    <string name="lip_number_expected">Nombre attendu</string>
+    <string name="lip_proposed">Proposé</string>
+    <string name="lip_unit_of">Unité de %1$s : %2$s</string>
+    <string name="lip_result_announce">Résultat : %s</string>
+</resources>

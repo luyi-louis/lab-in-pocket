@@ -1,0 +1,24 @@
+@NAME@, made from lab-in-pocket (https://github.com/luyi-louis/lab-in-pocket)
+Copyright 2026 ℓouis
+
+Licensed under the Apache License, Version 2.0. See the LICENSE file.
+
+This product bundles third-party software, each under its own licence. Those
+licences are shipped inside the application as well as listed here, and the
+Apache License requires this NOTICE to travel with every redistribution.
+
+------------------------------------------------------------------------------
+CMU Bright, from Computer Modern Unicode — SIL Open Font License 1.1
+  Copyright (C) 2003-2009 Andrey V. Panov, with Reserved Font Family Name
+  "Computer Modern Unicode fonts", and the authors of the original METAFONT
+  fonts: Donald Ervin Knuth (cm, concrete), Jörg Knappen and Norbert Schwarz
+  (ec), A. Khodulev, O. Lapko, A. Berdnikov and V. Volovich (lh), Claudio
+  Beccari (cb greek), FUKUI Rei (tipa), Han The Thanh (Vietnamese) and Walter
+  Schmidt (cmbright).
+  https://sourceforge.net/projects/cm-unicode/
+  Full text: android/lip-android/src/main/assets/licences/CMU-Bright-OFL.txt
+  Shipped as WOFF2 and TTF conversions with no glyph altered, so the Reserved
+  Font Name still applies and the family keeps its own name. The OFL also
+  forbids selling the fonts by themselves; bundling them with this application
+  is expressly allowed.
+------------------------------------------------------------------------------

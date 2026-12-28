@@ -1,0 +1,232 @@
+/* Mobile photonics pages: continuous background, direct values and reserved plots. */
+@font-face{font-family:'CMU Bright';src:url('fonts/cmu-bright-roman.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'CMU Bright';src:url('fonts/cmu-bright-semibold.woff2') format('woff2');font-weight:600 900;font-display:swap}
+:root{color-scheme:light;--branch-upper:#0067a3;--branch-lower:#ad4609;--branch-middle:#361725;--figure-object:#a07a3c;--figure-handle:#0f5e46;--bg:#f4f0e5;--card:#f4f0e5;--text:#273b36;--muted:#58665f;--border:#dcdfd3;--accent:#285b4c;--accent-light:#e5ece1;--gold:#7f5c2d;--field:#f4f0e5;--field-line:#b9cbb4;--sans:'CMU Bright',sans-serif;--mono:'CMU Bright',sans-serif}
+:root[data-theme=dark]{color-scheme:dark;--branch-upper:#56b4e9;--branch-lower:#e8834a;--branch-middle:#eeded8;--figure-object:#a8844c;--figure-handle:#8fe3bd;--bg:#121614;--card:#121614;--text:#e2e7e1;--muted:#9ba7a0;--border:#2e3733;--accent:#8cc7ad;--accent-light:#22332c;--gold:#d4b07b;--field:#121614;--field-line:#63796d;--bad:#ffb4ab;--ok:#8cc7ad;--warn:#d4b07b}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg)!important;color:var(--text);font-family:var(--sans)!important;font-size:16px}
+body{visibility:hidden}:root.labtools-ready body{visibility:visible}
+.app-header,footer,body>h1,.tool-title,.tool-diagram,.btn-row:has(>button[onclick^=compute]),.btn-row:has(>button[onclick^=reset]),button.calc,button[onclick^=reset]{display:none!important}
+.app-body,.layout{max-width:100%;padding:0 20px!important;margin:0!important;background:transparent!important;border:0!important}
+section,.card,.kw-card,.result-box,.tool-note,.formula,.total-box,.kpi,.kpi-card,.glossary,.fb-sub,.import-panel{background:transparent!important;box-shadow:none!important;border-radius:0!important;border:0!important;padding:0!important}
+details{margin:8px 0 0;border:0}summary{font-family:var(--sans);font-size:.9rem;cursor:pointer;padding:12px 0;color:var(--accent)}
+.legacy-details,.extra-parameters{border-top:.5px solid var(--border);margin:12px 0 0}
+.legacy-details>summary{font-size:.85rem}
+input,select,button,textarea{font:inherit;color:var(--text);background:transparent!important;max-width:100%}
+button,select{min-height:44px}
+button,.btn,.calc,.fb-sub-head{background:transparent!important;color:var(--accent)!important;border:0!important;box-shadow:none!important;text-transform:none!important;letter-spacing:0!important}
+.field{margin:0 0 10px!important;min-width:0!important;max-width:100%!important}
+.field label{font-family:var(--sans)!important;font-size:.85rem!important;text-transform:none!important;letter-spacing:0!important;color:var(--muted)!important;line-height:1.25;margin-bottom:2px!important}
+.input-group,.input-row,.quantity-field{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center;min-width:0!important;border:0!important;border-bottom:.5px solid var(--field-line)!important;border-radius:0!important;background:transparent!important}
+.quantity-field input:not([hidden]){width:0!important;min-width:0!important;flex:1 1 0!important;border:0!important;background:transparent!important;padding:6px 0!important;font:inherit!important;font-size:1.1rem!important;min-height:44px;box-shadow:none!important}
+.quantity-field input[hidden]{display:none!important}
+.quantity-field .unit-menu{width:auto!important;max-width:48%;min-width:40px!important;flex:0 0 auto!important;border:0!important;padding:0 4px!important;font-size:.85rem!important;color:var(--accent)!important}
+.unit-menu.fixed-unit{appearance:none;pointer-events:none}
+input:focus,select:focus,button:focus-visible{outline:1px solid var(--accent);outline-offset:2px}
+/* A select opened by a finger is not outlined: its menu shows which select it belongs to, and
+   the outline came out cut by the toolbar (fourth 22 November series, seen on the
+   labtools-api36 emulator). select-menu.js marks it, and clears the mark at the first key. */
+select[data-pressed]{outline:0}
+input[aria-invalid=true]{outline:1px solid var(--bad,#a12c20)!important}
+.labtools-field{display:none!important}.plain-field{display:block!important}
+.interactive-schematic,.calculator-fields{margin:0!important;padding:4px 0 0!important;border:0!important}
+.linked-error{font-size:.85rem;color:var(--bad,#a12c20);margin:0 0 4px}.linked-error:empty{display:none}
+.calculator-fields{padding-top:4px!important}.calculator-fields .field{margin-bottom:12px!important}
+.calculator-fields .linked-error{margin-bottom:4px}
+.legacy-details .result-title,.legacy-details .kpi-sub,.legacy-details .empty-state{display:none!important}
+.legacy-details .small-note,.legacy-details .tool-note,.legacy-details .formula{color:var(--muted)!important;font-size:.85rem;max-width:100%;overflow-wrap:anywhere}
+.legacy-details .kpi-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px!important}
+.kpi-name,.kpi-val,.glossary-title,.result-title,.fb-sub-head{font-family:var(--sans)!important;letter-spacing:0!important;text-transform:none!important}
+.kpi-val{font-size:1.15rem!important}.kpi-name{color:var(--muted)!important;font-size:.85rem!important}
+.glossary-grid{display:flex!important;flex-direction:column!important;gap:0!important}.glossary-item{display:block!important;min-width:0;padding:12px 0!important;border-bottom:.5px solid var(--border)}
+.glossary-term,.glossary-def{display:block!important;min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}.glossary-term{color:var(--accent);margin-bottom:4px}.glossary-def{color:var(--muted);font-size:.9rem}
+.glossary-title,#panel-glossary>.tool-note{display:none!important}
+#references{overflow-wrap:anywhere;font-size:.85rem}
+.col-chart,.col-lookup,.col-third,.row>*{min-width:0!important}.row{flex-wrap:wrap}
+.chart-wrap{background:transparent!important;width:100%;min-width:0;height:280px}
+.table-wrap,mjx-container[display=true]{max-width:100%;overflow-x:auto;overflow-y:hidden}
+.import-panel{margin:0 20px 12px!important;padding-right:44px!important}.import-panel p{font-size:.85rem;color:var(--muted)}.import-panel label{display:block;color:var(--muted);font-size:.85rem}
+.import-panel textarea{width:100%;min-height:100px}.import-panel select{width:100%;border:0;border-bottom:.5px solid var(--border)}
+@media(max-width:700px){.row,.row2,.row3{display:flex!important;flex-direction:column;gap:8px}.row>*,.col-chart,.col-lookup,.col-third{width:100%!important;flex:auto!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.field label[hidden]{display:none!important}
+.references{margin:0 20px;border-top:.5px solid var(--border)}
+#references{margin:0!important;padding:4px 0 12px!important;border:0!important}
+#references>ol{font-size:.85rem!important}
+:root{--pump:var(--accent);--signal:var(--gold);--default:#647468}
+:root[data-theme=dark]{--default:#a5b1aa}
+.app-body,.layout{padding-left:12px!important;padding-right:12px!important}
+.quantity-field input:not([hidden]){font-size:1rem!important}
+.quantity-field .unit-menu{max-width:62%;font-size:.78rem!important;min-width:25px!important;padding:0 1px!important}
+.quantity-field:focus-within{border-bottom-color:var(--accent)!important;border-bottom-width:2px!important}
+.field[data-value-state=default] input:not([hidden]){color:var(--default)!important}
+.field[data-value-state=default] .quantity-field{border-bottom-style:dashed!important}
+.field[data-value-state=calculated] input:not([hidden]),.field[data-value-state=calculated] .derived-value{color:var(--accent)!important}
+.field[data-value-state=user] input:not([hidden]){color:var(--text)!important}
+.field[data-value-state=default] label::after{content:' · proposé';font-size:.66rem;color:var(--muted);font-weight:400}
+.figure-note{font-size:.76rem;line-height:1.35;color:var(--muted);margin:8px 0 6px}
+.glossary-illustration{width:100%;grid-column:1/-1;margin:8px 0 0}
+.glossary-illustration svg{width:100%;max-width:600px;height:auto;color:var(--accent);font:inherit}
+.glossary-illustration p{font-size:.8rem;color:var(--muted)}
+.quantity-field .unit-menu:not(.fixed-unit){min-width:44px!important;min-height:44px!important}
+/* Historical result blocks are kept for the unchanged engine but their duplicated presentation is suppressed. */
+#pa-out,#res-dispersion,#res-satpower,#res-pulsed,#res-linewidth{display:none!important}
+/* Plot and quantity rows have separate layout boxes. Focus only changes the underline. */
+.coupler-instrument{padding:0!important}
+.instrument-surface{width:100%;min-width:0;margin:0}
+.instrument-plot{position:relative;width:100%;height:clamp(270px,65vw,360px);min-width:0}
+.instrument-drawing{display:block;width:100%;height:100%;fill:none;overflow:hidden}
+/* Figure inks by ROLE (second 22 November series, « contraste des éléments interactifs »):
+   the object drawn, and the one ink of everything that enters a value. Measured apart by
+   35–37 ΔE00 and 19–27 points of lightness, both at 3:1 or more on their background
+   (sandbox-disposable/2026-11-22_figure-ink-contrast.py). The coupler keeps its own three
+   inks, which tell its branches apart. */
+.instrument-path{stroke:var(--figure-object);stroke-linecap:round;stroke-linejoin:round;fill:none;vector-effect:non-scaling-stroke}
+.instrument-path.instrument-handle{stroke:var(--figure-handle)}
+.instrument-path.instrument-point{fill:var(--figure-handle)}
+/* The coupler's outputs, third 22 November series: blue and vermillion (Okabe–Ito), and a
+   third branch set apart by its lightness — very dark on the light theme, very light on
+   the dark one. Worst CIEDE2000 between any two, for normal vision and the three
+   dichromacies: 28.0 (light) and 25.0 (dark), against 13.9 and 11.5 for the green and
+   cream of 0.15.0; each at least 4.5:1 on its background, since the captions of the
+   fields are written in it (sandbox-disposable/2026-11-22_coupler-branch-colours.py).
+   The input keeps the neutral object ink. */
+.instrument-path.instrument-input{stroke:var(--figure-object)}
+.instrument-path.instrument-upper{stroke:var(--branch-upper)}
+.instrument-path.instrument-lower{stroke:var(--branch-lower)}
+.instrument-path.instrument-middle{stroke:var(--branch-middle)}
+.instrument-annotation{fill:var(--figure-handle);stroke:none;font-family:var(--sans);font-weight:600;font-size:calc(.8125rem * var(--text-scale,1))}
+.instrument-lp-mode{fill:var(--figure-object)}
+/* A graded-index mode not guided at this V is shown, faded: the ten first are always drawn. */
+.instrument-lp-mode.instrument-mode-unguided{opacity:.28}
+.instrument-section{grid-column:1/-1;margin:10px 0 0;color:var(--text);font-size:.84rem;line-height:1.25}
+.instrument-junction{fill:var(--bg);stroke:var(--accent);stroke-width:2}
+.instrument-editor-pane{min-width:0}
+.instrument-quantities{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(min(9rem,100%),1fr));
+ gap:8px 16px;align-items:end;min-width:0
+}
+.instrument-quantity{min-width:0}
+.instrument-quantity label{
+ display:block;margin:0;color:var(--muted);font:inherit;font-size:.84rem;
+ line-height:1.25;overflow-wrap:anywhere;text-transform:none;letter-spacing:normal
+}
+.instrument-default-mark{visibility:hidden;color:var(--accent)}
+.instrument-quantity[data-origin=default] .instrument-default-mark{visibility:visible}
+.instrument-edit-row{
+ display:flex;align-items:center;gap:3px;min-width:0;
+ border-bottom:1px solid var(--field-line)
+}
+.instrument-edit-row:focus-within{border-bottom-color:var(--accent)}
+.instrument-quantity[data-readonly=true] .instrument-edit-row{border-bottom-color:transparent}
+.instrument-quantity input,.instrument-quantity select{
+ margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;color:var(--text)!important;
+ font:inherit!important;min-height:44px
+}
+.instrument-quantity input{width:0!important;flex:1 1 0;min-width:0!important;font-size:1rem!important}
+.instrument-quantity select,.instrument-fixed-unit{
+ width:auto;max-width:55%;color:var(--accent)!important;
+ font-size:.85rem!important;line-height:1.25
+}
+.instrument-quantity select{min-width:44px;flex:0 1 auto}
+.instrument-choice{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.25rem .5rem;margin:0}
+.instrument-choice button{min-height:44px;padding:0 .6rem;border:1px solid currentColor;border-radius:22px;background:transparent;color:var(--muted);font:inherit;font-size:.9rem}
+.instrument-choice button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);font-weight:600}
+.instrument-choice button[hidden]{display:none}
+.instrument-sign{flex:0 0 auto;min-width:44px;min-height:44px;padding:0;border:0;background:transparent;color:var(--accent);font:inherit;font-size:1.1rem;cursor:pointer}
+.instrument-fixed-unit{overflow-wrap:anywhere}
+.instrument-quantity input:focus,.instrument-quantity input[aria-invalid=true]{outline:0!important}
+.instrument-edit-row:has(input[aria-invalid=true]){border-bottom-color:var(--bad,#a12c20)}
+.instrument-quantity[data-origin=calculated] input{color:var(--accent)!important}
+.instrument-quantity[data-action^=lower] label{color:var(--branch-lower)}
+.instrument-quantity[data-action^=upper] label{color:var(--branch-upper)}
+.instrument-quantity[data-action^=middle] label{color:var(--branch-middle)}
+.instrument-quantity[hidden],.instrument-quantity [hidden],.instrument-default-note[hidden],.instrument-canonical-fields{display:none!important}
+.coupler-instrument .linked-error{margin:8px 0;font-size:.85rem}
+#panel-coupler #res-coupler{display:none!important}
+.large-text .instrument-quantities{grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr))}
+.large-text .instrument-plot{height:clamp(300px,85vw,395px)}
+.optical-instrument{display:block!important;padding:0!important}
+.instrument-toolbar{display:flex;align-items:center;gap:8px;min-height:32px;padding:0 48px 0 4px}
+.instrument-toolbar select{max-width:100%;min-height:44px;padding:2px 6px;border:0;background:transparent;color:var(--accent);font:inherit;font-size:.9rem}
+.instrument-path.instrument-axis{stroke:var(--muted);stroke-width:1;opacity:.65}
+.instrument-axis-label{fill:var(--muted);stroke:none;font-family:var(--sans);font-size:calc(.6875rem * var(--text-scale,1))}
+.instrument-mode-fill{fill:var(--figure-handle);stroke:none;fill-opacity:.14}
+.instrument-status{margin:4px 0;color:var(--bad,#a12c20);font-size:.85rem;line-height:1.3}
+.instrument-status[hidden],.legacy-details [hidden]{display:none!important}
+.instrument-secondary-readout{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:44px;margin:5px 0}
+.instrument-secondary-readout label{flex:1 1 50%;font-size:.9rem;color:var(--muted)}
+.instrument-secondary-readout output{color:var(--accent)}
+.instrument-secondary-readout select{min-width:44px;min-height:44px;border:0;background:transparent;color:var(--accent);font:inherit}
+.large-text .instrument-toolbar{flex-wrap:wrap}
+.large-text .instrument-secondary-readout label{flex-basis:100%}
+/* At the largest Android text sizes both full-width spectral widths and the
+   spectral plot fit together, with identical field positions before typing. */
+.large-text #linewidth-instrument .instrument-plot{height:clamp(206px,54vw,244px)}
+.instrument-edit-window .instrument-quantities{max-height:var(--editing-list-height);overflow-y:auto;align-content:start}
+.instrument-edit-result{color:var(--accent);font-size:.86rem;line-height:1.25;overflow-wrap:anywhere}
+.instrument-edit-result[hidden],.glossary-grid .glossary-item[hidden]{display:none!important}
+#glossary-search{display:block;width:100%;min-height:44px;border:0;border-bottom:1px solid var(--field-line);border-radius:0;padding:4px 0;margin:0 0 8px}
+#glossary-terms .glossary-item{padding:0!important}
+#glossary-terms summary.glossary-term{display:list-item!important;min-height:44px;box-sizing:border-box;padding:10px 0;margin:0}
+#glossary-terms .glossary-def{padding-bottom:10px}
+/* Fourth 22 November series. The CSS writes one word of its own: it follows the page language. */
+:root:lang(en) .field[data-value-state=default] label::after{content:' · proposed'}
+/* TWO LEVELS OF SECTIONS, SEEN AS TWO. A section of the tool (Paramètres complémentaires,
+   Formules et détails, Références) opens on a rule across the column, its title in the
+   accent and semi-bold; a sub-section of « Formules et détails » hangs from a vertical rule,
+   one step in, in body ink. « hiérarchie des menus », fourth 22 November series. */
+.extra-parameters,.legacy-details,.tab-panel>details.references{border-top:.5px solid var(--border);margin:12px 0 0}
+.extra-parameters>summary,.legacy-details>summary,.tab-panel>details.references>summary{font-size:.9rem;font-weight:600;color:var(--accent)}
+.legacy-details>details.subsection{margin:0 0 6px 2px;padding:0 0 0 12px;border-left:2px solid var(--border)}
+.legacy-details>details.subsection>summary{font-size:.85rem;font-weight:400;color:var(--text);padding:10px 0;min-height:44px;box-sizing:border-box}
+.legacy-details>details.subsection[open]>summary{color:var(--accent)}
+.legacy-details>details.subsection>.figure-note{font-size:.85rem;color:var(--muted);margin:0 0 10px}
+.legacy-details details.subsection[hidden]{display:none!important}
+/* The references of one tool, aligned with its other sections (the column already has its margins). */
+.tab-panel>details.references{margin-left:0;margin-right:0}
+.tab-panel>details.references ol{font-size:.85rem;color:var(--muted);margin:0 0 12px;padding-left:22px;overflow-wrap:anywhere}
+.tab-panel>details.references li{margin:0 0 6px}
+/* THE LIST THAT SCROLLS UNDER THE FIGURE, SEEN AS ONE — fourth 22 November series, gaussian
+   beam: « selon l'endroit où commence le geste, le défilement concerne soit le formulaire,
+   soit la page entière ». While the keyboard is open, the fields below the fixed figure
+   are a scroller of their own: it is now drawn between two rules of the accent, with a
+   shade at whichever edge has more fields beyond it (the covers scroll with the content,
+   the shades stay with the box), and a swipe that starts inside it never moves the page.
+   The page still scrolls from the figure. */
+.instrument-edit-window .instrument-quantities{border-top:1px solid var(--accent);border-bottom:1px solid var(--accent);overscroll-behavior-y:contain;
+ background:linear-gradient(var(--bg) 30%,transparent) top/100% 22px no-repeat local,linear-gradient(transparent,var(--bg) 70%) bottom/100% 22px no-repeat local,
+ radial-gradient(farthest-side at 50% 0,color-mix(in srgb,var(--accent) 40%,transparent),transparent) top/100% 9px no-repeat scroll,
+ radial-gradient(farthest-side at 50% 100%,color-mix(in srgb,var(--accent) 40%,transparent),transparent) bottom/100% 9px no-repeat scroll,var(--bg)!important}
+/* While typing, nothing under the list comments: neither the note on proposed values nor an
+   informational status (an error or a warning still shows). Judged on the focus, not on the
+   edit window: when every field fits, the window never opens, and the note came and went
+   with the field chosen — the « intermittent » comment of the gaussian beam (fourth 22
+   November series). Hidden in place, never removed: the focus leaves a field at the very
+   press of a finger elsewhere, and a note given back its line at that instant pushed what
+   lay below it down under the finger (two unit menus of Bilan d'énergie and Seuil
+   Brillouin, measured by check-shipped-pages.cjs). */
+.instrument-edit-window .instrument-default-note{display:none}
+.instrument-surface:has(.instrument-quantities :focus) .instrument-default-note,
+.interactive-schematic:has(.instrument-quantities :focus) > p.figure-note[role=status]{visibility:hidden}
+/* A fibre mode, enlarged over the page (fourth 22 November series). */
+.mode-viewer{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:8px}
+.mode-viewer-title{margin:0;font-size:1.3rem;color:var(--text)}
+.mode-viewer-picture{width:min(88vw,62vh);height:auto;aspect-ratio:1}
+.mode-viewer-core{fill:none;stroke:var(--muted);stroke-width:.4;stroke-dasharray:1.5 1.5}
+.mode-viewer-caption{margin:0;max-width:min(88vw,420px);text-align:center;font-size:.9rem;line-height:1.45;color:var(--muted)}
+.mode-viewer-close{position:absolute;top:8px;right:8px;min-width:48px;min-height:48px;font-size:1.8rem!important;line-height:1}
+/* The application's own menu (select-menu.js): a touch never reaches the system picker. */
+select{pointer-events:none}
+select:not(.fixed-unit){cursor:pointer}
+.labtools-menu{position:fixed;z-index:60;min-width:96px;max-width:calc(100vw - 16px);overflow-y:auto;overscroll-behavior:contain;background:var(--bg);color:var(--text);border:.5px solid var(--field-line);box-shadow:0 6px 18px color-mix(in srgb,var(--text) 18%,transparent);padding:4px 0;font-family:var(--sans);font-size:.95rem}
+.labtools-menu-item{display:flex;align-items:center;min-height:44px;padding:0 16px 0 28px;position:relative;white-space:nowrap;cursor:pointer}
+.labtools-menu-item[aria-selected=true]{color:var(--accent);font-weight:600}
+.labtools-menu-item[aria-selected=true]::before{content:'✓';position:absolute;left:9px;font-weight:600}
+.labtools-menu-item.is-active,.labtools-menu-item:active{background:var(--accent-light)}
+.labtools-menu-item[aria-disabled=true]{color:var(--muted);opacity:.6}
+/* The Suite writes the state of its formula blocks in its stylesheet, out of any table's
+   reach (fourth 22 November series): French unless the page is English. */
+:root:not(:lang(en)) .fb-sub-state::before{content:'Masquer'}
+:root:not(:lang(en)) .fb-sub.collapsed .fb-sub-state::before{content:'Afficher'}

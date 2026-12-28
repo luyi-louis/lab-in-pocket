@@ -1,0 +1,17 @@
+/* Only the chart and its wavelength cursors share the plot. Quantities use normal flow. */
+.cross-direct .cross-instrument-workspace{margin:0 12px!important;padding:0!important}
+.cross-direct .cross-mode-row{min-height:48px;padding-right:100px;display:flex;align-items:center}
+.cross-direct #cross-mode{border:0;border-bottom:.5px solid var(--field-line);width:auto;max-width:100%;font-size:.85rem}
+.cross-cursors{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin:0;padding:0;border:0}
+.cross-cursors[hidden]{display:none!important}
+.cross-cursors legend{font-size:.8rem;color:var(--muted)}
+.cross-cursors label{display:inline-flex;align-items:center;min-height:44px;cursor:pointer}
+.cross-cursors input[type=radio]{appearance:auto;width:1rem!important;height:1rem;min-height:0;margin:0 .35rem 0 0;accent-color:var(--accent)}
+.cross-reading{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cross-direct .instrument-plot>.chart-wrap{position:absolute;inset:0;width:100%!important;height:100%!important}
+.cross-direct .instrument-plot>.instrument-drawing{position:absolute;inset:0;pointer-events:none}
+.cross-direct #cross-instrument canvas{width:100%!important;height:100%!important}
+.cross-direct .layout[hidden]{display:none!important}
+.cross-direct details>.import-panel{margin:0!important;padding-right:0!important}
+.cross-direct .cross-instrument-workspace>details{border-top:.5px solid var(--border);margin-top:12px}
+.cross-direct .chart-controls{display:flex;gap:12px;flex-wrap:wrap}

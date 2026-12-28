@@ -1,0 +1,53 @@
+.instrument-action,.instrument-path[data-branch]:not([data-branch=""]) { cursor:pointer; }
+.instrument-action-outline {
+  fill:none;
+  stroke:transparent;
+  stroke-width:8px;
+  pointer-events:stroke;
+  vector-effect:non-scaling-stroke;
+}
+.instrument-action-area { fill:transparent; stroke:none; pointer-events:fill; }
+.instrument-action:focus { outline:none; }
+/* No native tap mark: Android's WebView draws a translucent rectangle over the bounding
+   box of the element tapped, which for a quantity owning a full-width curve covered the
+   whole figure (third 22 November series). The figure lights its own selection below. */
+.instrument-drawing,.instrument-drawing *,.instrument-action { -webkit-tap-highlight-color:transparent; }
+/* The point a finger slides along a curve (energy balance): a finger-wide disc, and the
+   page does not scroll under it. */
+.instrument-drag-handle { fill:transparent; stroke:none; pointer-events:all; touch-action:none; cursor:grab; -webkit-tap-highlight-color:transparent; }
+.instrument-action-halo {
+  fill:none;
+  stroke:transparent;
+  pointer-events:none;
+  vector-effect:non-scaling-stroke;
+  stroke-linejoin:round;
+  stroke-linecap:round;
+}
+.instrument-action.is-selected .instrument-action-halo,
+.instrument-action:focus-visible .instrument-action-halo {
+  stroke:var(--figure-handle,var(--accent));
+  stroke-width:var(--halo,5px);
+  opacity:.42;
+}
+/* The tinted area IS the energy, a value one can enter: the handle ink, lightly. */
+.instrument-pulse-energy { fill:var(--figure-handle,var(--gold)); fill-opacity:.2; stroke:none; }
+.instrument-gesture-hint { color:var(--muted); font-size:.85rem; }
+.instrument-action-choice {
+  display:flex;
+  flex-wrap:wrap;
+  gap:.25rem .75rem;
+  border:0;
+  padding:.25rem 0;
+  margin:0;
+  min-width:0;
+}
+.instrument-action-choice[hidden] { display:none; }
+.instrument-action-choice legend { color:var(--muted); }
+.instrument-action-choice button {
+  min-height:48px;
+  border:0;
+  border-bottom:1px solid var(--accent);
+  background:transparent;
+  color:var(--accent);
+  font:inherit;
+}

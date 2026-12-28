@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Français ; mêmes clés que dans values -->
+<resources>
+    <string name="lip_category_solutions">Solutions</string>
+    <string name="lip_tool_dilution_title">Dilution</string>
+    <string name="lip_tool_dilution_subtitle">Volume à prélever, concentration obtenue</string>
+    <string name="lip_tool_dilution_keywords">solution mère concentration molaire volume pipette fiole solvant</string>
+    <string name="lip_dilution_c1">Concentration mère C₁</string>
+    <string name="lip_dilution_v1">Volume prélevé V₁</string>
+    <string name="lip_dilution_c2">Concentration finale C₂</string>
+    <string name="lip_dilution_v2">Volume final V₂</string>
+    <string name="lip_dilution_solvent">Solvant à ajouter</string>
+    <string name="lip_dilution_method">La quantité de soluté ne change pas. Même espèce, aucune réaction, volumes supposés additifs.</string>
+</resources>

@@ -1,0 +1,22 @@
+private/
+sandbox-disposable/
+**/build/
+**/.gradle/
+**/.kotlin/
+**/local.properties
+*.apk
+*.aab
+*.jks
+*.keystore
+*.p12
+.idea/
+*.iml
+__pycache__/
+node_modules/
+.agents/
+.codex/
+# Référence d'ergonomie, locale.
+toolbox-from-claude/
+
+# Checklists de test : chemins du poste de l’auteur.
+docs/checklist/

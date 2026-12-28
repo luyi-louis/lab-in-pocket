@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts of the optical tools, English, the default. French lives in values-fr with the SAME keys. Symbols (λ, ν, n₁, θ, dBm…) are not translated. -->
+<resources>
+
+    <!-- Catalogue: titles, subtitles, families and search words. Tool identifiers never
+         change; only these texts do. -->
+    <string name="lip_category_conversions">Conversions</string>
+    <string name="lip_category_optics">Optics</string>
+    <string name="lip_category_beams">Beams and interfaces</string>
+    <string name="lip_category_fibres">Fibres and components</string>
+    <string name="lip_category_lasers">Lasers and pulses</string>
+    <string name="lip_category_amplifiers">Amplifiers</string>
+    <string name="lip_category_nonlinear">Nonlinear optics</string>
+    <string name="lip_category_advanced">Advanced conversions</string>
+    <string name="lip_category_references">References</string>
+    <string name="lip_keywords_suite">photonics</string>
+
+    <string name="lip_tool_converter_title">Converter</string>
+    <string name="lip_tool_converter_subtitle">λ / ν / E · mW / dBm · loss · inch / cm</string>
+    <string name="lip_tool_converter_keywords">wavelength frequency nm thz hz energy photon joule ev mev milliwatt watt decibel power attenuation ratio transmission inch inches ft foot feet imperial metric centimetre centimeter cm millimetre millimeter mm metre meter absorption neper db/m</string>
+    <string name="lip_tool_snell_title">Snell and Fresnel</string>
+    <string name="lip_tool_snell_subtitle">Refraction and Fresnel coefficients</string>
+    <string name="lip_tool_snell_keywords">Descartes angle index interface normal total reflection Brewster polarisation polarization reflectance transmission</string>
+    <string name="lip_tool_fiber_title">Propagation delay</string>
+    <string name="lip_tool_fiber_subtitle">Length and transit time in a fibre</string>
+    <string name="lip_tool_fiber_keywords">pulse delay group index fiber</string>
+    <string name="lip_tool_gbeam_title">Gaussian beam</string>
+    <string name="lip_tool_gbeam_subtitle">Waist, divergence, Rayleigh range and collimation</string>
+    <string name="lip_tool_lens_title">Thin lens</string>
+    <string name="lip_tool_lens_subtitle">Object–image conjugation and magnification</string>
+    <string name="lip_tool_fibre_title">Fibre modes</string>
+    <string name="lip_tool_fibre_subtitle">Marcuse, bending and splice losses</string>
+    <string name="lip_tool_fibre_keywords">photonics geometry mode field diameter MFD</string>
+    <string name="lip_tool_coupler_title">Coupler losses</string>
+    <string name="lip_tool_coupler_subtitle">Powers, coupling ratios and losses</string>
+    <string name="lip_tool_proptime_title">Modal spread</string>
+    <string name="lip_tool_proptime_subtitle">Propagation, core index and multimode approximation</string>
+    <string name="lip_tool_pulsedmg_title">Pulse parameters</string>
+    <string name="lip_tool_pulsedmg_subtitle">Energy, peak power and LIDT fluence</string>
+    <string name="lip_tool_dispersion_title">Chromatic dispersion</string>
+    <string name="lip_tool_dispersion_subtitle">β₂, D and temporal broadening</string>
+    <string name="lip_tool_energy_title">Laser energy balance</string>
+    <string name="lip_tool_energy_subtitle">Gain, saturation and Frantz–Nodvik</string>
+    <string name="lip_tool_pumpabs_title">Pump absorption</string>
+    <string name="lip_tool_pumpabs_subtitle">Absorbed power and signal conversion</string>
+    <string name="lip_tool_satpower_title">Saturation</string>
+    <string name="lip_tool_satpower_subtitle">Cross-section, lifetime and overlap</string>
+    <string name="lip_tool_satpower_keywords">photonics saturation power</string>
+    <string name="lip_tool_sbs_title">Brillouin threshold · SBS</string>
+    <string name="lip_tool_sbs_subtitle">Effective length and spectral width</string>
+    <string name="lip_tool_srs_title">Raman threshold · SRS</string>
+    <string name="lip_tool_srs_subtitle">Stimulated Raman scattering threshold</string>
+    <string name="lip_tool_linewidth_title">Coherence</string>
+    <string name="lip_tool_linewidth_subtitle">Δλ, Δν, coherence length and time</string>
+    <string name="lip_tool_linewidth_keywords">photonics linewidth line width</string>
+    <string name="lip_tool_glossary_title">Photonics glossary</string>
+    <string name="lip_tool_glossary_subtitle">Quantities, acronyms and tool references</string>
+    <string name="lip_tool_cross_sections_title">Cross-sections</string>
+    <string name="lip_tool_cross_sections_subtitle">CSV curves, interpolation and estimates</string>
+    <string name="lip_edit_quantity">Edit %s</string>
+
+    <!-- Converter -->
+    <string name="lip_conversion">Conversion</string>
+    <string name="lip_conversion_photon" translatable="false">λ / ν / E</string>
+    <string name="lip_conversion_power" translatable="false">mW / dBm</string>
+    <string name="lip_conversion_loss">Loss / transmission</string>
+    <string name="lip_conversion_imperial">inch / cm</string>
+    <string name="lip_conversion_absorption" translatable="false">m⁻¹ / dB/m</string>
+
+    <string name="lip_wavelength_lambda">Wavelength λ₀</string>
+    <string name="lip_wavelength_frequency">Frequency ν</string>
+    <string name="lip_wavelength_energy">Photon energy E</string>
+    <string name="lip_wavelength_method">Wavelength in vacuum. Energy of one photon. c = 299 792 458 m/s; h = 6.62607015 × 10⁻³⁴ J·s. A single entry determines the other two quantities.</string>
+
+    <string name="lip_power_power">Power</string>
+    <string name="lip_power_equivalent">Equivalent</string>
+    <string name="lip_power_method">The same power in both fields, each editable in µW, mW, W, kW or dBm. Reference: 1 mW. At zero power: −∞ dBm. The symbol −∞ in dBm stands for this zero limit.</string>
+
+    <string name="lip_attenuation_loss">Loss</string>
+    <string name="lip_attenuation_transmission">Transmission</string>
+    <string name="lip_attenuation_attenuation">Attenuation</string>
+    <string name="lip_attenuation_formula">A = −10 log₁₀(T)  ·  loss = 100 (1 − T)</string>
+    <string name="lip_attenuation_method" formatted="false">Power ratio. T = Pout / Pin. At 100 % loss: +∞ dB.</string>
+
+    <string name="lip_imperial_imperial">Imperial</string>
+    <string name="lip_imperial_metric">Metric</string>
+    <string name="lip_imperial_formula">1 in = 2.54 cm = 25.4 mm (exact)</string>
+    <string name="lip_imperial_method">International inch and foot, exact by definition since 1959: 1 in = 25.4 mm and 1 ft = 304.8 mm. The conversion therefore adds no uncertainty. Both fields hold the same length; only the unit changes. US survey foot (1200/3937 m) not offered: it differs by 2 ppm and has been withdrawn since 2023.</string>
+
+    <string name="lip_feet_feet">Feet</string>
+    <string name="lip_feet_metres">Metres</string>
+    <string name="lip_feet_formula">1 ft = 0.3048 m</string>
+    <string name="lip_feet_method">International foot, exact by definition since 1959. The factor is not measured, so the conversion adds no uncertainty. US survey foot (1200/3937 m) not offered: it differs by 2 ppm and has been withdrawn since 2023.</string>
+
+    <string name="lip_absorption_linear">Linear absorption</string>
+    <string name="lip_absorption_attenuation">Attenuation</string>
+    <string name="lip_absorption_formula">α[dB/m] = (10 / ln 10) · α[m⁻¹] ≈ 4.343 α</string>
+    <string name="lip_absorption_method">P(z) = P₀ exp(−α z), so A = 10 log₁₀(P₀/P) = α z · 10 / ln 10. POWER convention: an amplitude convention would halve the factor. The result is an attenuation per unit length, not to be confused with a total attenuation in dB nor with dBm.</string>
+
+    <!-- Snell and Fresnel -->
+    <string name="lip_snell_index_n1">Index n₁</string>
+    <string name="lip_snell_index_n2">Index n₂</string>
+    <string name="lip_snell_angle_1">Angle θ₁</string>
+    <string name="lip_snell_angle_2">Angle θ₂</string>
+    <string name="lip_snell_reflected_angle">Reflected angle θᵣ</string>
+    <string name="lip_snell_diagram">Snell–Descartes diagram</string>
+    <string name="lip_snell_total_reflection">Total reflection</string>
+    <string name="lip_snell_touch_hint">Touch a ray, an angle or an index.</string>
+    <string name="lip_snell_method">Plane wave, interface between two isotropic, transparent, non-magnetic media. Angles from the normal. The last angle entered is kept. Polarisation s is perpendicular to the plane of incidence, p is parallel to it. R and T are the reflected and transmitted fractions of normal power flux. For unpolarised light, the mean of s and p is taken. At Brewster, tan θB = n₂/n₁ and Rp = 0. Equal indices give R = 0 at every angle. For n₁ > n₂, sin θc = n₂/n₁. Beyond it, reflection is total. At grazing incidence, the coefficients are the limits from smaller angles. Proposed initial values: n₁ = 1, n₂ = 1.5 and θ₁ = 45°.</string>
+    <string name="lip_snell_unpolarised_total">Unpolarised · total reflection</string>
+    <string name="lip_snell_unpolarised">Unpolarised</string>
+    <string name="lip_snell_polarisation">Polarisation</string>
+    <string name="lip_snell_reflection_r">Reflection R</string>
+    <string name="lip_snell_transmission_t">Transmission T</string>
+    <string name="lip_snell_reflection_value">Reflection θᵣ = %s</string>
+    <string name="lip_snell_brewster_value">Brewster angle θB = %s</string>
+    <string name="lip_snell_equal_indices">Equal indices · no reflection at any angle</string>
+    <string name="lip_snell_critical_value">Critical angle θc = %s</string>
+
+    <!-- Propagation delay -->
+    <string name="lip_fiber_length">Length L</string>
+    <string name="lip_fiber_time">Time t</string>
+    <string name="lip_fiber_group_index">Group index n_{g}</string>
+    <string name="lip_fiber_touch_hint">Touch the path, its end or a value.</string>
+    <string name="lip_fiber_method">Round trip: t = 2 n_{g} L / c. L is always the physical length of the fibre. The folded path is schematic, not to scale. Initial index 1.468: an indicative value for a silica fibre, to be adapted to the wavelength. The last two quantities edited determine the third. The pulse is assumed not to change shape.</string>
+    <string name="lip_round_trip">Round trip</string>
+    <string name="lip_one_way">One way</string>
+    <string name="lip_trip_description">Path: %s</string>
+    <string name="lip_fiber_diagram_round_trip">Fibre diagram, round trip</string>
+    <string name="lip_fiber_diagram_one_way">Fibre diagram, one way</string>
+
+    <!-- Embedded web tools -->
+    <string name="lip_csv_saved">CSV saved.</string>
+    <string name="lip_csv_save_failed">Could not save the CSV.</string>
+    <string name="lip_csv_read_failed">Cannot read it: choose a UTF-8 CSV of 1 MB at most.</string>
+    <string name="lip_tool_actions">Tool actions</string>
+    <string name="lip_import_csv">Import CSV</string>
+    <string name="lip_export_csv">Export CSV</string>
+    <string name="lip_nothing_to_export">No data to export.</string>
+    <string name="lip_tool_preparation_failed">This tool could not be prepared. Go back to the catalogue to try again.</string>
+</resources>

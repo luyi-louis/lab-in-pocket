@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- English, the default. French lives in values-fr with the SAME keys: MissingTranslation is
+     an error in this project's Lint. Symbols (λ, ν, n₁, θ, dBm…) are not translated. -->
+<resources>
+    <!-- The language these resources speak, read back so the engine's messages, the numbers
+         and the embedded pages follow exactly what the labels resolved to. -->
+    <string name="lip_language">en</string>
+
+    <!-- Shared widgets -->
+    <string name="lip_label_value">%1$s: %2$s</string>
+    <string name="lip_result_heading">RESULT</string>
+    <string name="lip_copy_result">Copy the result</string>
+    <string name="lip_formula_and_assumptions">Formula and assumptions</string>
+    <string name="lip_calculation_impossible">These values do not allow this calculation.</string>
+    <string name="lip_origin_default">Proposed value, editable</string>
+    <string name="lip_origin_calculated">Calculated value, editable</string>
+    <string name="lip_origin_input">Entered</string>
+    <string name="lip_number_expected_hint">Number expected: comma, point or exponent e.</string>
+    <string name="lip_number_expected">Number expected</string>
+    <string name="lip_proposed">Proposed</string>
+    <string name="lip_unit_of">Unit of %1$s: %2$s</string>
+    <string name="lip_result_announce">Result: %s</string>
+</resources>
