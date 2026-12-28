@@ -62,7 +62,7 @@ python3 android/tools/new-field.py ../code-in-pocket --name "Code in Pocket" --i
 
 ## Construire
 
-Il faut le JDK 21, le SDK Android (plateforme 37, Build Tools 36.0.0), Python 3, Node.js avec `acorn`, et un navigateur Chromium pour les contrôles des pages.
+Il faut le JDK 21, le SDK Android (plateforme 37, Build Tools 36.0.0) et Python 3. Les pages d'optique demandent en plus Node.js avec `acorn` et un navigateur Chromium, pour leurs contrôles ; une copie pour une autre discipline s'en passe.
 
 ```sh
 LABTOOLS_ONLINE=1 android/tools/build-android.sh   # la première fois, Gradle télécharge ce qui lui manque

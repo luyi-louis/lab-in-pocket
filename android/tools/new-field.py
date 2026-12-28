@@ -10,6 +10,7 @@ Then docs/ADAPTER.md, in the copy, says what to write next. Nothing here is modi
 # Copyright 2026 ℓouis
 # SPDX-License-Identifier: Apache-2.0
 import argparse
+import datetime
 import re
 import shutil
 import subprocess
@@ -59,11 +60,26 @@ def main():
 
     edit("android/lip-android/src/main/java/fr/labtools/app/ui/ToolRegistry.kt", ("fields.Optics", f"fields.{options.field}"),
          ("ONE OF OPTICS", f"ONE OF {options.field.upper()}"), ("Field = Optics", f"Field = {options.field}"))
-    edit("android/app/build.gradle.kts", ('applicationId = "fr.labtools.app"', f'applicationId = "{options.id}"'))
-    edit("android/app/src/main/res/values/strings.xml", (">lab-in-pocket<", f">{options.name}<"), (">lab-in-pocket ·", f">{options.name} ·"))
-    edit("android/app/src/main/res/values-fr/strings.xml", (">lab-in-pocket ·", f">{options.name} ·"))
+    gradle = "android/app/build.gradle.kts"
+    text = (ROOT / gradle).read_text(encoding="utf-8")
+    code, version, date = (re.search(rule, text)[0] for rule in (r"versionCode = \d+", r'versionName = "[\d.]+"', r'\\"\d{4}-\d\d-\d\d\\"'))
+    slug = re.sub(r"[^a-z0-9]+", "-", options.name.lower()).strip("-") or "app"
+    edit(gradle, ('applicationId = "fr.labtools.app"', f'applicationId = "{options.id}"'), (code, "versionCode = 1"), (version, 'versionName = "0.1.0"'),
+         (date, f'\\"{datetime.date.today()}\\"'), ('archivesName = "lab-in-pocket-', f'archivesName = "{slug}-'))
+    number = re.search(r'"([\d.]+)"', version)[1]
+    for module in ("lip-android", "lip-engine"):
+        edit(f"android/{module}/build.gradle.kts", (f'version = "{number}"', 'version = "0.1.0"'))
+    edit("android/settings.gradle.kts", ('rootProject.name = "lab-in-pocket"', f'rootProject.name = "{slug}"'))
+    edit("android/tools/build-android.sh", (f"# lab-in-pocket {number} —", f"# {options.name} —"))
+    edit("android/app/src/main/res/values/strings.xml", (">lab-in-pocket<", f">{options.name}<"), (">lab-in-pocket ·", f">{options.name} ·"), ("\\nby ℓouis<", "\\nMade from lab-in-pocket, by ℓouis<"))
+    edit("android/app/src/main/res/values-fr/strings.xml", (">lab-in-pocket ·", f">{options.name} ·"), ("\\npar ℓouis<", "\\nD’après lab-in-pocket, de ℓouis<"))
     edit("android/app/src/main/java/fr/labtools/app/tickets/TicketsScreen.kt", ('appLabel = "lab-in-pocket"', f'appLabel = "{options.name}"'))
     edit("docs/ADAPTER.md", ("Chemistry.kt", f"{options.field}.kt"), ("chemistry.xml", f"{options.field.lower()}.xml"), ("Field = Chemistry", f"Field = {options.field}"), ("`Chemistry` est dans", f"`{options.field}` est dans"))
+    guide = options.folder / "docs/ADAPTER.md"  # in the copy, the copy is made: neither how to make one, nor how to keep the optics
+    text = guide.read_text(encoding="utf-8")
+    start, build = text.index("## 1."), text.index("La copie compile telle quelle")
+    text = text[:start] + "## 1. La copie\n\nElle est faite : ce dossier. " + text[build:text.index("## Garder l'optique")].rstrip() + "\n"
+    guide.write_text(text.replace("La commande du § 1 fait une copie propre, qui compile. La construire", "C'est déjà fait ici. Construire la copie"), encoding="utf-8")
     edit("README.md", ("@NAME@", options.name))
     edit("AGENTS.md", ("@NAME@", options.name))
     edit("NOTICE", ("@NAME@", options.name))
